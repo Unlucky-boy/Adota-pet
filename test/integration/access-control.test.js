@@ -71,6 +71,38 @@ describe('access control', { skip }, () => {
     assert.equal(response.headers.location, '/dashboard');
   });
 
+  test('switching from adopter to admin removes adopter access from the session', async () => {
+    const agent = anonymous();
+
+    await agent.post('/login').type('form')
+      .send({ email: ADOPTER.email, password: ADOPTER.password })
+      .expect(302);
+    await agent.get('/profile').expect(200);
+
+    await agent.post('/login').type('form')
+      .send({ email: ADMIN.email, password: ADMIN.password })
+      .expect(302);
+
+    await agent.get('/profile').expect(302).expect('Location', '/login');
+    await agent.get('/admin/pets').expect(200);
+  });
+
+  test('switching from admin to adopter removes admin access from the session', async () => {
+    const agent = anonymous();
+
+    await agent.post('/login').type('form')
+      .send({ email: ADMIN.email, password: ADMIN.password })
+      .expect(302);
+    await agent.get('/admin/pets').expect(200);
+
+    await agent.post('/login').type('form')
+      .send({ email: ADOPTER.email, password: ADOPTER.password })
+      .expect(302);
+
+    await agent.get('/admin/pets').expect(302).expect('Location', '/login');
+    await agent.get('/profile').expect(200);
+  });
+
   test('redirects an anonymous visitor away from adopter profile routes', async () => {
     for (const path of ['/profile', '/dashboard']) {
       const response = await anonymous().get(path).expect(302);

@@ -206,7 +206,7 @@ para dirigir o Express por HTTP.
 | `npm run test:unit` | Só os unitários — não precisa de Docker |
 | `npm run test:integration` | Só a integração — exige `npm run db:test:up` antes |
 | `npm run test:watch` | Unitários em modo watch |
-| `npm run test:coverage` | Relatório de cobertura |
+| `npm run test:coverage` | Cobertura de unitários e integração — exige `npm run db:test:up` antes |
 | `npm run db:test:up` | Sobe o banco de teste (`adotapet-db-test`, porta 5434) |
 | `npm run db:test:down` | Remove o container de teste (o banco de dev não é tocado) |
 

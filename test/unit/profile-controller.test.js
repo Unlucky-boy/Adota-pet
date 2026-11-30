@@ -28,6 +28,18 @@ describe('adopter profile', () => {
     assert.match(req.session.error, /logado como adotante/);
   });
 
+  test('does not authorize an admin session as an adopter session', () => {
+    const req = createRequest({ session: { user: { id: 1 } } });
+    const res = createResponse();
+    let continued = false;
+
+    isAdopterAuthenticated(req, res, () => { continued = true; });
+
+    assert.equal(continued, false);
+    assert.equal(res.redirectPath, '/login');
+    assert.match(req.session.error, /logado como adotante/);
+  });
+
   test('renders only histories selected with the logged adopter identity', async () => {
     const adopter = {
       id: 8,

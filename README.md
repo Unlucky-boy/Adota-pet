@@ -93,7 +93,8 @@ npm run test:integration  # testes de integração
 `npm test` exige Docker em execução. O comando inicia o PostgreSQL isolado na
 porta 5434, executa testes unitários, integrados e funcionais e remove o
 contêiner ao terminar, inclusive quando algum teste falha.
-com uma mensagem explicando como subi-lo. Detalhes em
+Se o Docker não estiver disponível, o comando informa que não conseguiu iniciar
+o banco de teste. Detalhes em
 [CONTRIBUTING.md](CONTRIBUTING.md#-testes-automatizados).
 
 ## 📁 Estrutura do Projeto
@@ -161,9 +162,13 @@ Adota-pet/
 │   ├── unit/                      # Testes de controller com banco mockado
 │   └── integration/               # Testes HTTP contra PostgreSQL real
 ├── docs/
-│   └── SPRINT3.md                 # Documentação da Sprint 3
+│   ├── SPRINT3.md                 # Documentação da Sprint 3
+│   ├── US30_*.md                  # Validação e issues da US30
+│   └── US31_*.md                  # Board, issues e relatório da US31
 ├── scripts/
-│   └── generate-password.js
+│   ├── generate-password.js
+│   ├── migrate-db.js
+│   └── run-tests.js
 ├── docker-compose.yml
 ├── package.json
 ├── .env.example

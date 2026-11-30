@@ -16,6 +16,9 @@
 | Resultado funcional | 7/7 fluxos aprovados |
 | Suíte final | `npm test`: 147 testes, 22 suítes, 0 falhas |
 
+Os totais acima são o registro histórico da execução de 18/10/2026; não
+representam uma verificação da suíte no estado atual do repositório.
+
 Foram consolidados os quatro problemas encontrados na US30 e encontrados três
 novos pontos de refinamento na US31. O bug de severidade alta permitia anexar
 comprovante a uma doação de outra sessão; a correção valida propriedade e estado
