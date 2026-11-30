@@ -9,7 +9,7 @@
     "test": "node scripts/run-tests.js",
     "test:unit": "node --test \"test/unit/*.test.js\"",
     "test:watch": "node --test --watch \"test/unit/*.test.js\"",
-    "test:coverage": "node --test --test-concurrency=1 --experimental-test-coverage \"test/unit/*.test.js\" \"test/integration/*.test.js\"",
+    "test:coverage": "node --env-file=.env.test --test --test-concurrency=1 --experimental-test-coverage \"test/unit/*.test.js\" \"test/integration/*.test.js\"",
     "test:integration": "node --env-file=.env.test --test --test-concurrency=1 \"test/integration/*.test.js\"",
     "test:functional": "node --env-file=.env.test --test --test-concurrency=1 \"test/integration/core-functional-flows.test.js\"",
     "test:us30": "node --env-file=.env.test --test --test-concurrency=1 \"test/integration/mvp-validation.test.js\"",

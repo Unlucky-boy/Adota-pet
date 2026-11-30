@@ -157,10 +157,10 @@ npm test                  # suíte completa (unitários + integração + funcion
 npm run test:unit         # só unitários (não precisa de Docker)
 npm run test:functional   # fluxos funcionais principais
 npm run test:us30         # roteiro de validação do Dashboard e da Auditoria
-npm run test:coverage     # relatório de cobertura
+npm run test:coverage     # cobertura (exige npm run db:test:up)
 ```
 
-`npm test` exige o **Docker em execução**. O comando (`scripts/run-tests.js`) sobe um PostgreSQL isolado na porta 5434, executa os testes unitários, de integração e funcionais e remove o contêiner ao terminar, inclusive quando algum teste falha. Se o Docker não estiver disponível, ele avisa com uma mensagem explicando como subi-lo.
+`npm test` exige o **Docker em execução**. O comando (`scripts/run-tests.js`) sobe um PostgreSQL isolado na porta 5434, executa os testes unitários, de integração e funcionais e remove o contêiner ao terminar, inclusive quando algum teste falha. Se o Docker não estiver disponível, informa que não conseguiu iniciar o banco de teste.
 
 Para rodar a integração manualmente:
 
@@ -170,7 +170,7 @@ npm run test:integration    # testes de integração HTTP
 npm run db:test:down        # remove o banco de teste
 ```
 
-**Resultado ao fim da Sprint 3:** 147 testes aprovados, 22 suítes, 0 falhas, cobertura de 81,2% das linhas de `src/`. Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md#-testes-automatizados).
+**Resultado registrado em 18/10/2026:** 147 testes aprovados, 22 suítes, 0 falhas, cobertura de 81,2% das linhas de `src/`. Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md#-testes-automatizados).
 
 ## 🚫 Por que não há deploy público
 

@@ -42,3 +42,18 @@ Em 18/10/2026, `npm test` foi executado com o banco isolado ativo:
 Os logs de erro exibidos durante alguns testes unitários são intencionais: eles
 pertencem aos cenários que simulam falhas de banco e validam o tratamento de erro.
 
+## Verificação do repositório em 30/11/2026
+
+O resultado acima é histórico (18/10/2026). Na verificação atual, `npm run test:unit`
+passou com **102 testes em 17 suítes**. Executando a cobertura somente sobre os
+arquivos unitários, foram medidos **77,27% de linhas**, **79,48% de branches** e
+**75,00% de funções**; esses números não incluem a integração.
+
+Com o PostgreSQL isolado ativo, `npm test` passou com **150 testes em 22 suítes**,
+sem falhas ou testes ignorados. `npm run test:coverage` também passou e mediu,
+na suíte completa, **81,25% de linhas**, **76,77% de branches** e **76,47% de
+funções**.
+
+Ainda não existe teste automatizado de viewport de 390 px; esse comportamento
+não deve ser apresentado como coberto pelos testes.
+
