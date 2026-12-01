@@ -229,14 +229,13 @@ Adota-pet/
 
 ## 🔧 Pendências conhecidas
 
-- Perfil do adotante (`/profile`) ainda estoura a largura em celular (390 px): o card de visita e a tabela de doações ficam cortados.
 - Redesign da navegação em abas da tela de Operação/Auditoria (backlog futuro).
-- Cobertura de testes baixa em alguns módulos: pets (23,8%), configurações (34,3%) e voluntários (56,0%).
+- Cobertura conferida em 01/12/2026 com Node.js v24.18.0: 93,36% de linhas, 82,55% de branches e 92,31% de funções no geral. `petsController.js`, `settingsController.js` e `volunteersController.js` estão com 100% de cobertura de linhas; `adoptersController.js` (69,16%) e `visitsController.js` (72,73%) permanecem abaixo da meta individual de 75%.
 - Deploy e pagamento real: fora do escopo (ver [justificativa](#-por-que-não-há-deploy-público)).
 
 ## 📌 Backlog
 
-Acompanhe o backlog e o andamento das sprints na aba [Projects](../../projects) deste repositório.
+Acompanhe o backlog geral e o andamento das sprints na aba [Projects](../../projects) deste repositório. As histórias US33–US36 da Sprint 4 estão rastreadas nas issues [US33 — #46](https://github.com/Unlucky-boy/Adota-pet/issues/46), [US34 — #47](https://github.com/Unlucky-boy/Adota-pet/issues/47), [US35 — #48](https://github.com/Unlucky-boy/Adota-pet/issues/48) e [US36 — #49](https://github.com/Unlucky-boy/Adota-pet/issues/49).
 
 ## 📄 Licença
 
